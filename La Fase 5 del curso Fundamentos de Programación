@@ -1,0 +1,35 @@
+#Fundamentos de Programación - Fase 5 - Problema 5
+#Estudiante: Jury Erudina Bolaños Bolaños
+#codigo: 213022_2204
+# Ejemplo de solución para revisión y práctica individual
+
+# Matriz: nombre y horas de lunes a viernes
+trabajadores = [
+    ["Ana", 8, 8, 8, 8, 8],
+    ["Carlos", 9, 9, 8, 9, 9],
+    ["Laura", 7, 8, 7, 8, 7],
+    ["Andrés", 8, 9, 8, 8, 9]
+]
+
+# Calcular y clasificar la jornada semanal
+def calcular_jornada(lunes, martes, miercoles, jueves, viernes):
+    total = lunes + martes + miercoles + jueves + viernes
+    if total > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar"
+    return total, clasificacion
+
+# Procesar los cuatro registros y mostrar los resultados
+print("CONTROL DE HORAS SEMANALES")
+print("-" * 45)
+for trabajador in trabajadores:
+    nombre = trabajador[0]
+    total, clasificacion = calcular_jornada(
+        trabajador[1], trabajador[2], trabajador[3],
+        trabajador[4], trabajador[5]
+    )
+    print("Trabajador:", nombre)
+    print("Total de horas:", total)
+    print("Clasificación:", clasificacion)
+    print("-" * 45)
